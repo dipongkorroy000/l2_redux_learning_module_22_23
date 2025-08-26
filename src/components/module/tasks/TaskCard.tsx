@@ -3,6 +3,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { deleteTask, toggleCompleteState } from "@/redux/features/task/taskSlice";
 import type { ITask } from "@/redux/features/task/types";
+// import { selectUsers } from "@/redux/features/user/userSlice";
+// import { useAppSelector } from "@/redux/hook";
 import { Trash2 } from "lucide-react";
 import { useDispatch } from "react-redux";
 
@@ -12,6 +14,9 @@ interface IProps {
 
 export default function TaskCard({ task }: IProps) {
   const dispatch = useDispatch();
+
+  // const users = useAppSelector(selectUsers);
+  // const assignedUser = users.find((user) => user.id === task.assignedTo);
 
   return (
     <div className="border px-5 py-3 rounded-md">
@@ -24,7 +29,7 @@ export default function TaskCard({ task }: IProps) {
               "bg-red-500": task.priority === "high",
             })}
           ></span>
-          <h1 className={cn({"line-through" : task.isCompleted})}>{task.title}</h1>
+          <h1 className={cn({ "line-through": task.isCompleted })}>{task.title}</h1>
         </div>
         <div className="flex gap-3 items-center">
           <Button
@@ -34,9 +39,14 @@ export default function TaskCard({ task }: IProps) {
           >
             <Trash2></Trash2>
           </Button>
-          <Checkbox className="cursor-pointer" checked={task.isCompleted} onClick={() => dispatch(toggleCompleteState(task.id))}></Checkbox>
+          <Checkbox
+            className="cursor-pointer"
+            checked={task.isCompleted}
+            onClick={() => dispatch(toggleCompleteState(task.id))}
+          ></Checkbox>
         </div>
       </div>
+      {/* <p>Assigned To : {assignedUser?.name ? assignedUser?.name : "No one"}</p> */}
       <p className="mt-5">{task.description}</p>
     </div>
   );

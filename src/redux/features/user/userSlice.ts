@@ -12,7 +12,7 @@ const initialState: InitialState = {
 
 type DraftUser = Pick<IUser, "name">;
 const createUser = (userData: DraftUser): IUser => {
-  return { id: nanoid(), ...userData };
+  return { id: nanoid(), ...userData }; 
 };
 
 const userSlice = createSlice({

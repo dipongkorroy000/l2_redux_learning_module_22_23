@@ -1,12 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
-import taskSliceReducer from "./features/task/taskSlice";
-import userSliceReducer from "./features/user/userSlice";
+import { baseApi } from "./api/baseApi";
 
 export const store = configureStore({
   reducer: {
-    tasksStore: taskSliceReducer,
-    usersStore: userSliceReducer,
+    [baseApi.reducerPath]: baseApi.reducer,
   },
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(baseApi.middleware),
+
+  
 });
 
 export type RootState = ReturnType<typeof store.getState>;

@@ -10,25 +10,37 @@ import { cn } from "@/lib/utils";
 import { CalendarIcon } from "lucide-react";
 import { useForm, type FieldValues, type SubmitHandler } from "react-hook-form";
 import { format } from "date-fns";
-import { useDispatch } from "react-redux";
-import { addTask } from "@/redux/features/task/taskSlice";
-import type { ITask } from "@/redux/features/task/types";
-// import { useAppSelector } from "@/redux/hook";
-// import { selectUsers } from "@/redux/features/user/userSlice";
+import { useState } from "react";
+import { useCreateTaskMutation } from "@/redux/api/baseApi";
 
 export function AddTaskModal() {
+  const [open, setOpen] = useState(false);
   const form = useForm();
-  const dispatch = useDispatch();
-  // const users = useAppSelector(selectUsers);
 
-  const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    // console.log(data);
+  const [createTask, { data, isLoading }] = useCreateTaskMutation();
 
-    dispatch(addTask(data as ITask));
+  console.log("Data", data);
+
+  const onSubmit: SubmitHandler<FieldValues> = async (data) => {
+    const taskData = {
+      ...data,
+      isCompleted: false,
+    };
+
+    const res = await createTask(taskData).unwrap();
+
+    console.log("Inside submit function", res);
+
+    setOpen(false);
+    form.reset();
   };
 
+  if (isLoading) {
+    return <h1>loading....</h1>;
+  }
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button>Add Task</Button>
       </DialogTrigger>
@@ -88,6 +100,29 @@ export function AddTaskModal() {
                 </FormItem>
               )}
             />
+
+            {/* <FormField
+              control={form.control}
+              name="assignedTo"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Assign To</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl className="w-full">
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select Your Name" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {users.map((user) => (
+                        <SelectItem value={user.id}>{user.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            /> */}
 
             <FormField
               control={form.control}
